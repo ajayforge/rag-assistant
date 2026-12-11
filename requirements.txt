@@ -3,3 +3,5 @@ sentence-transformers
 langchain-text-splitters
 pypdf
 rank_bm25
+groq
+python-dotenv

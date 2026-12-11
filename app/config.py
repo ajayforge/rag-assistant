@@ -13,3 +13,5 @@ TOP_K = 4
 
 RERANK_MODEL = "BAAI/bge-reranker-base"   # lighter option: "cross-encoder/ms-marco-MiniLM-L-6-v2"
 CANDIDATES = 20       # how many results each search method returns before merging
+
+GROQ_MODEL = "openai/gpt-oss-120b"   # if you get "model not found", run the model-list command and pick another chat model
