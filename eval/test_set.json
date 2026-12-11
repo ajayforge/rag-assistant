@@ -1,0 +1,20 @@
+[
+  {"question": "How many parallel attention heads does the model use?", "keyword": "parallel attention layers"},
+  {"question": "What is the dimensionality of the inner feed-forward layer?", "keyword": "inner-layer"},
+  {"question": "Which optimizer was used for training?", "keyword": "adam optimizer"},
+  {"question": "How many warmup steps were used in the learning rate schedule?", "keyword": "4000"},
+  {"question": "What hardware was the model trained on?", "keyword": "p100"},
+  {"question": "How large was the English-German training dataset?", "keyword": "4.5 million"},
+  {"question": "How does the model use the order of the sequence?", "keyword": "sine and cosine"},
+  {"question": "What label smoothing value was used?", "keyword": "label smoothing"},
+  {"question": "What regularization was applied to the outputs of each sub-layer?", "keyword": "residual dropout"},
+  {"question": "Why are the dot products scaled?", "keyword": "grow large in magnitude"},
+  {"question": "Why use multi-head attention instead of a single head?", "keyword": "representation subspaces"},
+  {"question": "What BLEU score did the big model reach on English-to-German?", "keyword": "28.4"},
+  {"question": "What does masking do in the decoder self-attention?", "keyword": "subsequent positions"},
+  {"question": "How many identical layers are in the encoder?", "keyword": "identical layers"},
+  {"question": "What limits parallelization in recurrent models?", "keyword": "precludes parallelization"},
+  {"question": "How long did training the base models take?", "keyword": "12 hours"},
+  {"question": "Was the Transformer tested on English constituency parsing?", "keyword": "constituency parsing"},
+  {"question": "How were sentences encoded into tokens?", "keyword": "byte-pair"}
+]

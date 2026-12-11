@@ -7,7 +7,7 @@ DB_DIR = BASE_DIR / "db"          # ChromaDB saves here
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 COLLECTION = "docs"
 
-CHUNK_SIZE = 800      # characters
+CHUNK_SIZE = 800
 CHUNK_OVERLAP = 120
 TOP_K = 4
 
