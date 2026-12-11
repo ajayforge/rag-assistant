@@ -5,3 +5,6 @@ pypdf
 rank_bm25
 groq
 python-dotenv
+fastapi
+uvicorn
+python-multipart
