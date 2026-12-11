@@ -1,0 +1,9 @@
+venv/
+.venv/
+db/
+.env
+.git/
+.vscode/
+__pycache__/
+*.pyc
+eval/
