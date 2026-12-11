@@ -1,13 +1,3 @@
----
-title: RAG Assistant
-emoji: 📚
-colorFrom: blue
-colorTo: green
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # RAG Assistant
 
 Document question answering with hybrid retrieval, an LLM, and source citations.
@@ -26,7 +16,7 @@ question  -> vector search + BM25 -> RRF merge -> (optional reranker) -> Groq LL
 - **LLM:** Groq (openai/gpt-oss-120b), prompt restricts answers to the retrieved context and asks for citations
 - **API:** FastAPI (`/health`, `/ask`, `/upload`)
 - **UI:** Streamlit chat with a sources panel
-- **Container:** Docker
+- **Container:** Dockerfile included
 
 ## Evaluation
 
@@ -55,6 +45,13 @@ Chunk size comparison (hybrid):
 Limits: small test set (18 questions, 1 document), keyword-based matching, and larger chunks are more likely
 to contain a keyword by chance. This evaluates retrieval only, not answer quality.
 
+## Live demo
+
+(add link after deployment)
+
+The live demo runs the same retrieval and generation code in a single Streamlit process
+(`ui/streamlit_standalone.py`) with the reranker turned off, because it did not improve results in the evaluation.
+
 ## Run locally
 
 ```
@@ -67,7 +64,7 @@ uvicorn app.api:app --reload            # terminal 1
 streamlit run ui/streamlit_app.py       # terminal 2
 ```
 
-## Docker
+## Docker (Dockerfile included, local build not yet verified)
 
 ```
 docker build -t rag-assistant .
