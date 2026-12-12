@@ -4,6 +4,11 @@ Document question answering with hybrid retrieval, an LLM, and source citations.
 Upload a PDF, TXT or MD file, ask a question, and get an answer with the pages it came from.
 If the answer is not in the documents, the assistant says it does not know.
 
+**Live demo:** https://rag-assistant-q3dx7kpzgrp99uph5tjvwk.streamlit.app
+
+The demo may be asleep if nobody has used it for a while. Click the wake-up button and wait about a minute.
+It is shared by all visitors, so please do not upload private files.
+
 ## How it works
 
 ```
@@ -16,7 +21,7 @@ question  -> vector search + BM25 -> RRF merge -> (optional reranker) -> Groq LL
 - **LLM:** Groq (openai/gpt-oss-120b), prompt restricts answers to the retrieved context and asks for citations
 - **API:** FastAPI (`/health`, `/ask`, `/upload`)
 - **UI:** Streamlit chat with a sources panel
-- **Container:** Dockerfile included
+- **Container:** Docker (API and UI in one container)
 
 ## Evaluation
 
@@ -45,18 +50,19 @@ Chunk size comparison (hybrid):
 Limits: small test set (18 questions, 1 document), keyword-based matching, and larger chunks are more likely
 to contain a keyword by chance. This evaluates retrieval only, not answer quality.
 
-## Live demo
+## Deployment
 
-(add link after deployment)
-
-The live demo runs the same retrieval and generation code in a single Streamlit process
-(`ui/streamlit_standalone.py`) with the reranker turned off, because it did not improve results in the evaluation.
+- **Streamlit Community Cloud (live demo):** runs retrieval and generation in one Streamlit process
+  (`ui/streamlit_standalone.py`) with the reranker turned off, because it did not improve results in the
+  evaluation and it uses a lot of memory.
+- **Docker:** runs the FastAPI backend and the Streamlit UI together (`ui/streamlit_app.py`). The reranker is
+  enabled by default in this setup.
 
 ## Run locally
 
 ```
 python -m venv venv
-source venv/bin/activate
+source venv/bin/activate          # Windows: .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 echo "GROQ_API_KEY=your_key" > .env
 python -m app.ingest
@@ -64,11 +70,13 @@ uvicorn app.api:app --reload            # terminal 1
 streamlit run ui/streamlit_app.py       # terminal 2
 ```
 
-## Docker (Dockerfile included, local build not yet verified)
+## Docker
 
 ```
 docker build -t rag-assistant .
 docker run --rm -p 7860:7860 --env-file .env rag-assistant
 ```
 
-The Groq API key is passed at run time and is never stored in the image.
+Then open http://localhost:7860. The Groq API key is passed at run time and is never stored in the image.
+Files uploaded in the app are temporary and disappear when the container stops.
+To keep your own documents, put them in the `data/` folder and rebuild the image.
