@@ -41,6 +41,8 @@ def ingest():
         if not docs:
             continue
         embeddings = model.encode(docs, normalize_embeddings=True).tolist()
+        # remove old chunks of this file first, so a changed file does not leave stale chunks
+        col.delete(where={"source": path.name})
         col.upsert(ids=ids, documents=docs, embeddings=embeddings, metadatas=metas)
         print(f"Indexed {path.name}: {len(docs)} chunks")
 

@@ -44,9 +44,12 @@ def load_rag():
 
 
 def show_sources(sources):
+    if not sources:
+        return
     with st.expander("Sources"):
         for i, s in enumerate(sources, start=1):
-            st.write(f"[{i}] {s['source']} | page {s['page']} | score {s['score']:.3f}")
+            label = "relevance" if s.get("score_type") == "rerank" else "rank score"
+            st.write(f"[{i}] {s['source']} | page {s['page']} | {label} {s['score']:.3f}")
 
 
 if "messages" not in st.session_state:

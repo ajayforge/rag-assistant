@@ -40,6 +40,11 @@ class RAG:
 
     def ask(self, question):
         chunks = self.retriever.retrieve(question)
+        if not chunks:
+            return {
+                "answer": "No documents are indexed yet. Please upload a document first.",
+                "sources": [],
+            }
         context = build_context(chunks)
 
         response = self.client.chat.completions.create(
@@ -53,7 +58,7 @@ class RAG:
         return {
             "answer": response.choices[0].message.content,
             "sources": [
-                {"source": c["source"], "page": c["page"], "score": c["score"]}
+                {"source": c["source"], "page": c["page"], "score": c["score"], "score_type": c["score_type"]}
                 for c in chunks
             ],
         }
