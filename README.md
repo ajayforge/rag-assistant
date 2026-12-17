@@ -9,6 +9,13 @@ If the answer is not in the documents, the assistant says it does not know.
 The demo may be asleep if nobody has used it for a while. Click the wake-up button and wait about a minute.
 It is shared by all visitors, so please do not upload private files.
 
+![Demo](docs/demo.gif)
+
+**Example**
+
+> **Q:** <<paste a real question from your app>>
+> **A:** <<paste the real answer with its sources>>
+
 ## How it works
 
 ```
@@ -21,7 +28,7 @@ question  -> vector search + BM25 -> RRF merge -> (optional reranker) -> Groq LL
 - **LLM:** Groq (openai/gpt-oss-120b), prompt restricts answers to the retrieved context and asks for citations
 - **API:** FastAPI (`/health`, `/ask`, `/upload`)
 - **UI:** Streamlit chat with a sources panel
-- **Container:** Docker (API and UI in one container)
+- **Container:** Dockerfile for API and UI in one container (see status below)
 
 ## Evaluation
 
@@ -37,7 +44,8 @@ Chunk size 800, overlap 120:
 | hybrid | 0.67 | 1.00 | 0.80 |
 | hybrid + rerank | 0.50 | 0.89 | 0.66 |
 
-Hybrid search was the best or tied-best method in every run. The reranker did not improve results on this test set.
+Hybrid search had the best Hit@4 (1.00) and MRR among the four methods. BM25 was slightly better on Hit@1 (0.72 vs 0.67).
+The reranker did not improve results on this test set, so it is off in the live demo.
 
 Chunk size comparison (hybrid):
 
@@ -46,6 +54,10 @@ Chunk size comparison (hybrid):
 | 500 / 75 | 0.67 | 0.94 | 0.77 |
 | 800 / 120 | 0.67 | 1.00 | 0.80 |
 | 1200 / 180 | 0.83 | 0.94 | 0.89 |
+
+I chose 800 / 120 because it gave the best Hit@4 (1.00), meaning the answer chunk was always in the top 4.
+1200 / 180 scored higher on Hit@1 and MRR, but larger chunks are more likely to contain a keyword by chance
+and give less precise citations. A larger test set is needed to settle this.
 
 Limits: small test set (18 questions, 1 document), keyword-based matching, and larger chunks are more likely
 to contain a keyword by chance. This evaluates retrieval only, not answer quality.
@@ -72,6 +84,10 @@ streamlit run ui/streamlit_app.py       # terminal 2
 
 ## Docker
 
+> **Status:** The Dockerfile is included, but the image build has not been fully verified yet
+> (my first build attempt failed on network errors in GitHub Codespaces).
+> The live demo runs without Docker on Streamlit Community Cloud.
+
 ```
 docker build -t rag-assistant .
 docker run --rm -p 7860:7860 --env-file .env rag-assistant
@@ -80,3 +96,14 @@ docker run --rm -p 7860:7860 --env-file .env rag-assistant
 Then open http://localhost:7860. The Groq API key is passed at run time and is never stored in the image.
 Files uploaded in the app are temporary and disappear when the container stops.
 To keep your own documents, put them in the `data/` folder and rebuild the image.
+
+## Tech stack
+
+Python, FastAPI, Streamlit, ChromaDB, Sentence Transformers (BGE), BM25, Groq API, Docker
+
+## Future work
+
+- Evaluate answer quality (faithfulness, relevance) with RAGAS
+- Larger test set with multiple documents
+- Verify and publish the Docker image
+- Add an AI agent layer that uses this assistant as a tool
